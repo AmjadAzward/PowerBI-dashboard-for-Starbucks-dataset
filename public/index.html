@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starbucks Sales Dashboard</title>
+<link rel="icon" href="/icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:4%;background:#f6f5ee;color:#123f35;font:15px system-ui}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:bold}a{color:inherit}header a{margin-left:auto;font-weight:500}
+h1{font:clamp(38px,6vw,68px) Georgia;margin:32px 0 18px;letter-spacing:-.04em}
+select,article{border:1px solid #dee5dc;border-radius:16px;background:white;padding:22px}select{font:inherit;color:inherit;padding:10px 16px;border-radius:25px}
+main{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:24px 0}
+article{grid-column:span 3;min-width:0}article:first-child{grid-column:span 4;background:#064c3d;color:white}article:nth-child(2){grid-column:span 2;background:#ffda97}
+strong{display:block;font-size:clamp(26px,4vw,44px);margin-top:6px}h2{font-size:19px;margin:0 0 22px}
+.row{display:grid;grid-template-columns:31% 1fr auto;align-items:center;gap:8px;font-size:13px;margin:12px 0}
+i{background:#008461;height:10px;border-radius:6px}article:last-child i{background:#cc792d}footer{justify-content:space-between;font-size:14px}
+@media(max-width:740px){main{display:block}article{margin-bottom:12px}article:first-child strong{font-size:8vw}}
+</style>
+<header><img width="42" src="icon.svg" alt="">Sales analytics<a href="https://github.com/AmjadAzward/PowerBI-dashboard-for-Starbucks-dataset">GitHub</a></header>
+<h1>Starbucks sales</h1>
+<nav><select id="store" aria-label="Location"><option value="">All locations</option></select>
+<select id="month" aria-label="Month"><option value="">Jan – Jun 2023</option></select></nav>
+<main aria-live="polite">Loading sales…</main>
+<footer>Source: Orders and Products tables<a href="report.png">View original Power BI screenshot</a></footer>
+<script>
+const store=document.querySelector('#store'), month=document.querySelector('#month'), main=document.querySelector('main')
+const money=n=>'₹'+(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+function chart(title,values){
+ const max=Math.max(...Object.values(values))
+ return '<article><h2>'+title+'</h2>'+Object.entries(values).map(([label,value])=>
+ '<div class="row" title="'+money(value)+'"><span>'+label+'</span><i style="width:'+100*value/max+'%"></i>₹'+(value/100).toLocaleString('en-US',{notation:'compact',maximumFractionDigits:2})+'</div>').join('')+'</article>'
+}
+fetch('data.json').then(r=>r.json()).then(data=>{
+ for(const name of new Set(data.map(row=>row[0])))store.add(new Option(name,name))
+ ;['January','February','March','April','May','June'].forEach((name,i)=>month.add(new Option(name+' 2023',i+1)))
+ function render(){
+ let sales=0,units=0
+ const categories={},days=Object.fromEntries('Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(' ').map(day=>[day,0]))
+ for(const [location,m,h,d,c,q,v] of data){
+ if(store.value && store.value!==location || month.value && +month.value!==m)continue
+ sales+=v
+ units+=q
+ categories[c]=(categories[c]||0)+v
+ days[Object.keys(days)[d]]+=v
+ }
+ main.innerHTML='<article>Total sales<strong>'+money(sales)+'</strong></article><article>Units sold<strong>'+units.toLocaleString('en-US')+'</strong></article>'+
+ chart('Sales by category',Object.fromEntries(Object.entries(categories).sort((a,b)=>b[1]-a[1])))+chart('Sales by weekday',days)
+ }
+ store.onchange=month.onchange=render
+ render()
+}).catch(()=>main.textContent='Sales data unavailable. Please reload the page.')
+</script>
+</html>

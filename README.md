@@ -1,36 +1,27 @@
-# Starbucks Power BI Dashboard  
+<div align="center">
 
-This project demonstrates the use of **Power BI** for data analytics by transforming and visualizing a **Starbucks dataset**.  
-The aim was to clean, transform, and explore the data to generate meaningful business insights through an interactive dashboard.  
+![Starbucks Sales Dashboard — Power BI, January to June 2023](assets/banner.svg)
 
----
+[![Live on Vercel](https://img.shields.io/badge/Live_on-Vercel-101010?style=for-the-badge&logo=vercel)](https://starbucks-sales-amjad.vercel.app)
+[![Power BI](https://img.shields.io/badge/Power_BI-Report-F2C811?style=for-the-badge)](Starbucks%20-%20Power%20BI/startbucks.pbix)
+[![CSV](https://img.shields.io/badge/CSV-Dataset-00754A?style=for-the-badge)](Starbucks%20-%20Power%20BI/Dataset/Starbucks)
 
-## Dashboard Preview  
+**₹58.87 million in sales across 214,470 units sold**
 
-<img width="1919" height="973" alt="Starbucks Dashboard" src="https://github.com/user-attachments/assets/ae1669a2-648e-495c-bfcf-3540aa390300" />  
+[Explore the dashboard](https://starbucks-sales-amjad.vercel.app) · [View the Power BI report](Starbucks%20-%20Power%20BI/startbucks.pbix)
 
----
+</div>
 
-## Project Summary
-- Developed during the **WS Cube Data Analytics Masterclass** with guidance from **Ayushi Jain (Lead Data Analyst, WS Cube)**.  
-- Showcases the **end-to-end analytics workflow**: importing → cleaning → transforming → visualizing.  
-- Built an **interactive Power BI Dashboard** to analyze Starbucks store data across different regions.  
+## Sales overview
 
----
+Compare sales at **Connaught Circle, IGI Airport and Paschim Vihar** from January through June 2023. Filter the web dashboard by month and location to see which product categories and weekdays generated the most revenue.
 
-## Key Skills & Features
-- **Power Query** for data cleaning & transformation  
-- **Data Visualization** with charts, slicers, filters, and KPIs  
-- **Business Insights** generated:  
-  - Store distribution worldwide  
-  - Ownership type comparisons  
-  - Opening trends across time  
+## Power BI preview
 
----
+![Power BI report showing sales by hour, weekday, category, product type and size](public/report.png)
 
-## Dataset Details
-The dataset includes information about Starbucks orders and products in a csv format 
+## Data and credits
 
+The web dashboard uses the Orders and Products CSV files. [The calculation script](aggregate.py) multiplies each quantity by the first listed price for its product ID because some IDs have multiple prices. The totals match the rounded figures in the report.
 
-
-
+Created during the **WS Cube Data Analytics Masterclass** with guidance from Ayushi Jain.
